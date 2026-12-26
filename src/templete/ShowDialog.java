@@ -10,6 +10,7 @@ public class ShowDialog extends JDialog {
     private JButton buttonOK;
     private JTextField textField1;
     private JComboBox comboBox1;
+    private JCheckBox ktCheckBox;
 
 
     public ShowDialog() {
@@ -20,6 +21,14 @@ public class ShowDialog extends JDialog {
             comboBox1.addItem(type.name());
         }
         comboBox1.setSelectedIndex(0);
+
+        ktCheckBox.setSelected(Sp.isKotlin());
+        ktCheckBox.addItemListener(e -> {
+            boolean isKotlin = ktCheckBox.isSelected();
+            Sp.setKotlin(isKotlin);
+            System.out.println("ktCheckBox click->isKotlin:" + isKotlin);
+        });
+
         buttonCancel.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 onCancel();

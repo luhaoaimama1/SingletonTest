@@ -1,7 +1,7 @@
 <idea-plugin version="2">
     <id>com.zone.unique.plugin.singleton</id>
     <name>SingletonGenerator</name>
-    <version>1.4</version>
+    <version>1.5</version>
     <!-- please see http://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/build_number_ranges.html for description -->
     <!--<idea-version since-build="141.0"/>-->
     <idea-version since-build="107.121"/>
@@ -12,12 +12,12 @@
     ]]></description>
 
     <change-notes><![CDATA[
+      support kotlin and change plugin name <br/>
 
+      support 4.0 version<br/>
+      fix EmptyThrowable: Icon cannot be found in '../res/icon.jpg' <br/>
       support 2.3 2.4 version<br/>
 
-      fix EmptyThrowable: Icon cannot be found in '../res/icon.jpg' <br/>
-
-       support 4.0 version<br/>
     ]]>
     </change-notes>
 

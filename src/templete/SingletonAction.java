@@ -22,6 +22,7 @@ public class SingletonAction extends AnAction {
     private String name;
     private GenerateType type;
     private static final String  SUFFIX=".java";
+    private static final String  SUFFIX_KT=".kt";
     private boolean isSourceFolder;
     private String packageName;
 
@@ -72,8 +73,16 @@ public class SingletonAction extends AnAction {
             if(folder==null)
                 return;
             try {
-                VirtualFile writeableFile = folder.createChildData(this, name+SUFFIX);
-                writeableFile.setBinaryContent(type.getBinaryContent(packageName,name));
+                String fileName = Sp.isKotlin() ? name + SUFFIX_KT : name + SUFFIX;
+                VirtualFile writeableFile = folder.createChildData(this, fileName);
+                System.out.println("write isKotlin:"+Sp.isKotlin());
+                byte[] binaryContent;
+                if (Sp.isKotlin()) {
+                    binaryContent = GenerateKtType.valueFrom(type).getBinaryContent(packageName, name);
+                } else {
+                    binaryContent = type.getBinaryContent(packageName, name);
+                }
+                writeableFile.setBinaryContent(binaryContent);
                 VirtualFileManager.getInstance().syncRefresh();
             } catch (IOException e1) {
                 e1.printStackTrace();
