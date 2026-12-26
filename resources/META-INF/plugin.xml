@@ -1,11 +1,11 @@
 <idea-plugin version="2">
     <id>com.zone.unique.plugin.singleton</id>
-    <name>SingletonTest</name>
-    <version>1.3</version>
+    <name>SingletonGenerator</name>
+    <version>1.4</version>
     <!-- please see http://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/build_number_ranges.html for description -->
     <!--<idea-version since-build="141.0"/>-->
     <idea-version since-build="107.121"/>
-    <vendor email="1149324777@qq.com" >zone</vendor>
+    <vendor email="1149324777@qq.com" >Fu Zhipeng</vendor>
 
     <description><![CDATA[
     generate singleton  template.<br/>
