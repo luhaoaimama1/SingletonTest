@@ -26,7 +26,7 @@ public class ShowDialog extends JDialog {
         ktCheckBox.addItemListener(e -> {
             boolean isKotlin = ktCheckBox.isSelected();
             Sp.setKotlin(isKotlin);
-            System.out.println("ktCheckBox click->isKotlin:" + isKotlin);
+//            System.out.println("ktCheckBox click->isKotlin:" + isKotlin);
         });
 
         buttonCancel.addActionListener(new ActionListener() {

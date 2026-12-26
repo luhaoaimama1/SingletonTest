@@ -75,7 +75,7 @@ public class SingletonAction extends AnAction {
             try {
                 String fileName = Sp.isKotlin() ? name + SUFFIX_KT : name + SUFFIX;
                 VirtualFile writeableFile = folder.createChildData(this, fileName);
-                System.out.println("write isKotlin:"+Sp.isKotlin());
+//                System.out.println("write isKotlin:"+Sp.isKotlin());
                 byte[] binaryContent;
                 if (Sp.isKotlin()) {
                     binaryContent = GenerateKtType.valueFrom(type).getBinaryContent(packageName, name);
